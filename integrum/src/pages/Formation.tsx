@@ -33,7 +33,15 @@ export const FormationPage = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-8 md:px-8 md:py-10">
-      <Kicker>Formation workshop</Kicker>
+      <div className="flex items-center justify-between gap-4">
+        <Kicker>Formation workshop</Kicker>
+        <Link
+          to={`/library/${concept.id}`}
+          className="font-mono text-[11px] uppercase tracking-wider text-ink-3 hover:text-bronze"
+        >
+          Back to dossier
+        </Link>
+      </div>
       <div className="mt-2 flex items-end justify-between gap-4">
         <h1 className="serif text-[40px] leading-none">{concept.name}</h1>
         <Chip tone="form">

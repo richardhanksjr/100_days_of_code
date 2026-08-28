@@ -240,6 +240,18 @@ export const TutorPage = () => {
                   <IconMic /> {listening ? 'Listening' : 'Speak'}
                 </Button>
               )}
+              <Button
+                tone="ghost"
+                onClick={() => {
+                  const nq = nextQuestion() ?? storeQ
+                  setQ(nq)
+                  setTurn(null)
+                  setAnswer('')
+                  setChoice(undefined)
+                }}
+              >
+                Skip
+              </Button>
             </>
           ) : (
             <>

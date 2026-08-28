@@ -101,23 +101,56 @@ export const useIntegrum = create<IntegrumState>()(
 
         const result = formFromText(kind, body, title)
         const existing = get().concepts
-        // nudge new nodes into empty landscape space
-        const placed = result.concepts.map((c, i) => ({
-          ...c,
-          position: {
-            x: 42 + i * 16 + (existing.length % 5),
-            y: 58 + (i % 2) * 8,
-          },
-          domain: c.domain === 'Inbox' ? guessDomain(body) : c.domain,
-        }))
+        const domain = guessDomain(body)
+        const next = [...existing]
+        const ids: string[] = []
+        let mergedAny = false
+
+        result.concepts.forEach((incoming, i) => {
+          const match = next.find(
+            (c) => c.name.toLowerCase() === incoming.name.toLowerCase(),
+          )
+          if (match) {
+            const known = new Set(match.units.map((u) => u.label.toLowerCase()))
+            const units = [
+              ...match.units,
+              ...incoming.units.filter((u) => !known.has(u.label.toLowerCase())),
+            ]
+            const sourceIds = [...new Set([...match.sourceIds, result.source.id])]
+            const integrations = [...match.integrations]
+            for (const link of incoming.integrations) {
+              if (!integrations.some((x) => x.conceptId === link.conceptId)) {
+                integrations.push(link)
+              }
+            }
+            const merged = { ...match, units, sourceIds, integrations }
+            const idx = next.findIndex((c) => c.id === match.id)
+            next[idx] = merged
+            ids.push(match.id)
+            mergedAny = true
+            return
+          }
+          const placed = {
+            ...incoming,
+            domain: incoming.domain === 'Inbox' ? domain : incoming.domain,
+            position: {
+              x: 42 + i * 16 + (existing.length % 5),
+              y: 58 + (i % 2) * 8,
+            },
+          }
+          next.unshift(placed)
+          ids.push(placed.id)
+        })
 
         set({
           sources: [result.source, ...get().sources],
-          concepts: [...placed, ...get().concepts],
+          concepts: next,
           pipeline: 'ready',
-          pipelineNote: 'Proposed. Walk the formation before you accept it as knowledge.',
+          pipelineNote: mergedAny
+            ? 'That kind is already on the desk. New units from this source were added — check they belong.'
+            : 'Proposed. Walk the formation before you accept it as knowledge.',
         })
-        return placed.map((c) => c.id)
+        return ids
       },
 
       updateConcept: (id, patch) =>
