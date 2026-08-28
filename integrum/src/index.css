@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f1ebe0;
+  --ink: #1c1814;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Figtree, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0.28;
+  background-image: radial-gradient(rgba(28, 24, 20, 0.11) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+
+::selection {
+  background: #e8d5c0;
+  color: #1c1814;
+}
+
+:focus-visible {
+  outline: 1.5px solid #8c5a32;
+  outline-offset: 2px;
+}
+
+.serif {
+  font-family: Fraunces, Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.rule-x {
+  background-image: linear-gradient(to right, #d4cbba, #d4cbba);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+}
+
+.paper-raised {
+  background: #f8f3ea;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 12px 40px -24px rgba(28, 24, 20, 0.28);
+}
+
+.grain-panel {
+  position: relative;
+}
+
+.landscape-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 203, 186, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 203, 186, 0.45) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes pulse-due {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.due-pulse {
+  animation: pulse-due 2.4s ease-in-out infinite;
+}
+
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ink-in {
+  animation: ink-in 0.45s ease both;
+}
+
+textarea,
+input,
+button {
+  font: inherit;
+}
