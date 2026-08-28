@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SAMPLE_INTAKES } from '../lib/formation'
 import { listenOnce, speechSupported } from '../lib/speech'
@@ -25,6 +25,10 @@ export const CapturePage = () => {
   const [body, setBody] = useState('')
   const [listening, setListening] = useState(false)
   const busy = pipeline !== 'idle' && pipeline !== 'ready'
+
+  useEffect(() => {
+    useIntegrum.setState({ pipeline: 'idle', pipelineNote: '' })
+  }, [])
 
   const submit = async () => {
     if (!body.trim()) return

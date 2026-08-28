@@ -223,7 +223,7 @@ export const useIntegrum = create<IntegrumState>()(
 
       endTutor: () => {
         const session = get().activeSession
-        if (session) {
+        if (session && session.turns.length > 0) {
           set({
             sessions: [{ ...session, endedAt: new Date().toISOString() }, ...get().sessions],
           })

@@ -19,7 +19,7 @@ export const LandscapePage = () => {
   const nav = useNavigate()
 
   return (
-    <div className="flex h-svh flex-col">
+    <div className="flex min-h-[calc(100svh-8rem)] flex-col lg:h-svh">
       <header className="flex flex-col gap-4 border-b border-rule px-5 py-5 md:flex-row md:items-end md:justify-between md:px-8 md:py-6">
         <div>
           <Kicker>Spatial partition</Kicker>
@@ -43,7 +43,7 @@ export const LandscapePage = () => {
         </div>
       </header>
 
-      <div className="relative min-h-0 flex-1 landscape-grid">
+      <div className="relative min-h-[480px] flex-1 landscape-grid">
         <svg viewBox="0 0 1000 720" className="h-full w-full">
           {BANDS.map((b) => (
             <g key={b.label}>
